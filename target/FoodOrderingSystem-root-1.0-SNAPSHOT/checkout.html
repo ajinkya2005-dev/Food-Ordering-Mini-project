@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – Baithak</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body class="checkout-page">
+
+<nav class="navbar">
+  <div class="logo">🍽 Baithak</div>
+  <div class="nav-links">
+    <a href="index.html">Menu</a>
+    <a href="orders.jsp">My Orders</a>
+  </div>
+</nav>
+
+<main class="checkout-main">
+  <div class="checkout-container">
+
+    <!-- Order Summary -->
+    <div class="summary-box">
+      <h2>Order Summary</h2>
+      <div id="summaryList"></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="summaryTotal"></span>
+      </div>
+    </div>
+
+    <!-- Customer Details Form -->
+    <div class="form-box">
+      <h2>Your Details</h2>
+      <form id="orderForm" method="post" action="PlaceOrderServlet">
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="customerName" id="customerName" placeholder="e.g. Rahul Sharma" required/>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" id="phone" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required/>
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea name="address" id="address" placeholder="Room no / Street / Area..." rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select name="payment" id="payment">
+            <option value="Cash on Delivery">Cash on Delivery</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Debit / Credit Card</option>
+          </select>
+        </div>
+
+        <!-- Hidden fields filled by JS -->
+        <input type="hidden" name="orderItems" id="orderItemsInput"/>
+        <input type="hidden" name="totalAmount" id="totalAmountInput"/>
+
+        <button type="submit" class="place-order-btn">Place Order 🎉</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="js/checkout.js"></script>
+</body>
+</html>

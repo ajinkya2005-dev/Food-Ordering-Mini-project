@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baithak – Food Ordering</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo"> Baithak</div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Menu</a>
+    <a href="orders.jsp">My Orders</a>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+     Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-text">
+    <p class="hero-tag">Fast · Fresh · Delicious</p>
+    <h1>Order Your<br/><span>Favourite Food</span></h1>
+    <p class="hero-sub">Hot meals delivered to your table or doorstep.</p>
+  </div>
+</header>
+
+<!-- CATEGORY FILTER -->
+<section class="menu-section">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterMenu('all', this)">All</button>
+    <button class="filter-btn" onclick="filterMenu('starter', this)">Starters</button>
+    <button class="filter-btn" onclick="filterMenu('main', this)">Main Course</button>
+    <button class="filter-btn" onclick="filterMenu('dessert', this)">Desserts</button>
+    <button class="filter-btn" onclick="filterMenu('drink', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button onclick="toggleCart()" class="close-btn">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-msg">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="total-row">
+      <span>Subtotal</span><span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout →</button>
+  </div>
+</aside>
+
+<footer class="footer">
+  <p>© 2026 Baithak | Mini Project - Ajinkya , Aaryan , Harsh WT</p>
+</footer>
+
+<script src="js/menu.js"></script>
+</body>
+</html>
